@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California Housing Predictor</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1 { text-align: center; color: var(--primary); margin-bottom: 1.5rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            box-sizing: border-box; /* Fixes padding issues */
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--primary); outline: none; }
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        button:hover { background-color: #4338ca; }
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e0e7ff;
+            color: #3730a3;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border: 1px solid #c7d2fe;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏠 Housing Price Predictor</h1>
+    <p style="text-align:center; color:#666; margin-bottom:1.5rem;">Powered by Neural Network (Phase 5 Model)</p>
+
+    <form method="POST" action="/">
+        <div class="grid">
+            <div class="form-group">
+                <label>Median Income (in $10k)</label>
+                <input type="number" step="0.01" name="MedInc" value="{{ inputs.get('MedInc', '8.32') }}" required>
+            </div>
+            <div class="form-group">
+                <label>House Age (Years)</label>
+                <input type="number" step="1" name="HouseAge" value="{{ inputs.get('HouseAge', '41') }}" required>
+            </div>
+            <div class="form-group">
+                <label>Avg Rooms</label>
+                <input type="number" step="0.1" name="AveRooms" value="{{ inputs.get('AveRooms', '6.9') }}" required>
+            </div>
+            <div class="form-group">
+                <label>Avg Bedrooms</label>
+                <input type="number" step="0.1" name="AveBedrms" value="{{ inputs.get('AveBedrms', '1.0') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Population</label>
+                <input type="number" step="1" name="Population" value="{{ inputs.get('Population', '322') }}" required>
+            </div>
+            <div class="form-group">
+                <label>Avg Occupancy</label>
+                <input type="number" step="0.1" name="AveOccup" value="{{ inputs.get('AveOccup', '2.5') }}" required>
+            </div>
+            <div class="form-group">
+                <label>Latitude</label>
+                <input type="number" step="0.01" name="Latitude" value="{{ inputs.get('Latitude', '37.88') }}" required>
+            </div>
+            <div class="form-group">
+                <label>Longitude</label>
+                <input type="number" step="0.01" name="Longitude" value="{{ inputs.get('Longitude', '-122.23') }}" required>
+            </div>
+        </div>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

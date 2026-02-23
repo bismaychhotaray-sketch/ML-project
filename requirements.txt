@@ -1,0 +1,23 @@
+# Data Manipulation & Math
+numpy
+pandas
+
+# Machine Learning & Stats
+scikit-learn
+scipy
+
+# Visualization
+matplotlib
+seaborn
+
+# Deep Learning (Phase 5)
+tensorflow
+# Note: We use TensorFlow/Keras for the Neural Network phase as it's 
+# industry-standard and great for plotting Loss/Accuracy curves.
+
+# Web Deployment (Phase 6)
+Flask
+gunicorn
+
+# Utilities
+joblib        # For saving/loading models

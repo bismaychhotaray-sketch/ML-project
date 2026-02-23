@@ -1,0 +1,18 @@
+# 1. Ignore the Virtual Environment (Crucial!)
+venv/
+env/
+
+# 2. Ignore Python Cache (Junk files)
+__pycache__/
+*.pyc
+
+# 3. Ignore Large Data Files (Professional standard)
+# We don't upload datasets or huge models to Git.
+# Anyone can regenerate them by running your scripts!
+data/
+src/project_data/
+src/project_images/   # Optional: Comment this out if you WANT images on GitHub
+
+# 4. Ignore IDE Settings
+.vscode/
+.idea/
